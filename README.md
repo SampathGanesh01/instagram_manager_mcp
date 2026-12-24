@@ -28,10 +28,19 @@ cp .env.example .env && chmod 600 .env
 npm run verify:account
 ```
 
-Connect it to your agent:
+Connect it to Claude Code (registers the server, makes publishing ask for approval, checks it connects):
+
+```sh
+npm run register            # same as scripts/register-mcp.sh (user scope)
+scripts/register-mcp.sh --scope project   # or only for this repo (.mcp.json + .claude/settings.json)
+scripts/register-mcp.sh --unregister      # remove it again
+```
+
+It is safe to run again (it replaces the previous registration), rebuilds when `src/` changed, sets `.env` to mode 600 and never prints it. To do it by hand instead:
 
 ```sh
 claude mcp add --scope user instagram-publishing -- "$(which node)" "$PWD/dist/index.js"
+# and add "mcp__instagram-publishing__instagram_publish_approved_post" to permissions.ask in ~/.claude/settings.json
 ```
 
 Then just ask:
